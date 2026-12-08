@@ -1,49 +1,19 @@
-import { useRef, useCallback, useState } from 'react';
 import ScrollReveal from '../shared/ScrollReveal';
+import { useMouseTilt } from '../../hooks/useMouseTilt';
 
 const reasons = [
-  { number: '01', title: '速度', text: '几天交付完整 MVP，不是几周。AI 加速但不偷工减料。12 个月 16 个项目证明了交付速度。', color: '#58a6ff' },
+  { number: '01', title: '速度', text: '几天交付完整 MVP，不是几周。AI 加速但不偷工减料。12 个月 17 个项目证明了交付速度。', color: '#58a6ff' },
   { number: '02', title: '广度', text: 'React 到 STM32 寄存器。我在整个技术光谱中连接各个节点。不只是能沟通——我能真正跨领域构建。', color: '#7ee787' },
   { number: '03', title: '交付到用户', text: '从不停止于 localhost。线上 Demo、APK、EXE——每个项目都是真正可交付物。从浏览器到裸机。', color: '#a78bfa' },
   { number: '04', title: '深度理解', text: '自定义链接脚本。自定义 TCP 协议。需要深入的时候绝不浮于表面——无论用不用 AI。', color: '#ff6b35' },
 ];
 
 function ReasonCard({ reason, delay }: { reason: typeof reasons[0]; delay: number }) {
-  const elRef = useRef<HTMLDivElement>(null);
-  const hovered = useRef(false);
-  const [,setTick] = useState(0);
-
-  const doTilt = useCallback((e: React.MouseEvent) => {
-    const el = elRef.current;
-    if (!el) return;
-    const rc = el.getBoundingClientRect();
-    el.style.setProperty('--mx', `${e.clientX - rc.left}px`);
-    el.style.setProperty('--my', `${e.clientY - rc.top}px`);
-    const x = (e.clientX - rc.left) / rc.width - 0.5;
-    const y = (e.clientY - rc.top) / rc.height - 0.5;
-    if (!hovered.current) {
-      hovered.current = true;
-      setTick(t => t + 1);
-      el.style.transition = 'transform 200ms cubic-bezier(0.34,1.56,0.64,1)';
-    } else {
-      el.style.transition = 'transform 100ms ease-out';
-    }
-    el.style.transform = `perspective(800px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateY(-4px) scale(1.02)`;
-    el.style.zIndex = '20';
-  }, []);
-
-  const onLeave = useCallback(() => {
-    const el = elRef.current;
-    if (!el) return;
-    hovered.current = false;
-    el.style.transition = 'transform 600ms cubic-bezier(0.34,1.56,0.64,1)';
-    el.style.transform = 'perspective(800px) rotateY(0deg) rotateX(0deg) translateY(0px) scale(1)';
-    el.style.zIndex = '0';
-  }, []);
+  const { ref, onMouseMove, onMouseLeave } = useMouseTilt(5, 1.02);
 
   return (
     <ScrollReveal delay={delay}>
-      <div ref={elRef} onMouseMove={doTilt} onMouseLeave={onLeave}
+      <div ref={ref} onMouseMove={onMouseMove} onMouseLeave={onMouseLeave}
         className="card-base p-8 h-full text-left group relative overflow-hidden"
         style={{'--glow':reason.color, transformStyle:'preserve-3d'} as React.CSSProperties}>
         <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-0"

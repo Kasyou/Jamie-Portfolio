@@ -2,6 +2,46 @@ import type { Project } from '../types/project';
 
 export const projects: Project[] = [
   {
+    id: 'atlas-crm',
+    name: 'Atlas CRM',
+    category: 'frontend',
+    tagline: '基于 Next.js 15 + Prisma 的企业级销售与财务全闭环 CRM 系统，含多角色 RBAC、审批流与 E2E 测试。',
+    description: '面向销售与财务团队的独立全栈 CRM 系统，跑通从线索获取、客户分配跟进、报价单编制与审批、事务级报价转订单，到自动生成应收款、部分/全额收款登记、开票管理与报销审批的完整商业闭环。\n\n系统采用 Next.js 15 App Router + TypeScript + Prisma 6 + Auth.js v5 构建，支持本地 SQLite 零配置启动与一键同步 PostgreSQL Schema 部署至 Netlify + Neon。前端结合 Radix UI、TanStack Table、React Hook Form + Zod 与 Recharts 销售/财务看板，并配套 Vitest 单元测试与 Playwright 全流程 E2E 测试。',
+    problemStatement: '传统低代码 CRM 往往在报价转订单、应收对账与跨角色审批边界上难以精细可控。Atlas CRM 用独立全栈代码彻底打通销售到财务的数据闭环与严格状态机校验。',
+    techStack: ['Next.js 15', 'React 19', 'TypeScript', 'Prisma 6', 'Auth.js v5', 'Tailwind CSS v4', 'Radix UI', 'TanStack Table', 'Recharts', 'Zod', 'Vitest', 'Playwright'],
+    meta: { files: '95 个 TS/TSX 文件', timeline: '全栈工程交付', status: 'Live' },
+    highlights: [
+      {
+        title: '13 表全闭环商业数据模型',
+        text: '基于 Prisma 设计 13 张业务表与按月递增的单号序列表（Q-YYYYMM-0001 / O-YYYYMM-0001），覆盖客户、跟进、报价、订单、应收、收款、开票与报销审批全链路。',
+        code: `// prisma/schema.prisma — 核心单据闭环模型\nmodel Quote {\n  id          String    @id @default(cuid())\n  quoteNo     String    @unique\n  status      String    @default("DRAFT") // DRAFT | PENDING | APPROVED | REJECTED | CONVERTED\n  totalCents  Int       @default(0)\n  items       QuoteItem[]\n  order       Order?\n}`,
+      },
+      {
+        title: 'Auth.js v5 三角色 RBAC 与行级权限',
+        text: '通过 Credentials + JWT 会话区分 ADMIN、SALES 与 FINANCE 三角色。销售在服务端强制按 ownerId 进行行级隔离，客户分配、接收、转化与驳回原因均在 API 层严格校验。',
+      },
+      {
+        title: '事务级报价转订单与财务防超额',
+        text: '报价审批通过后可在数据库事务内安全复制到 Order 与 OrderItem；订单审批通过自动生成 Receivable 应收款；收款登记强制校验实收不得超过待收余额，并自动推导待收款/部分收款/完成收款状态。',
+      },
+      {
+        title: 'Vitest + Playwright 端到端闭环验证',
+        text: '编写金额、状态流转与权限单元测试（Vitest），以及覆盖「建报价 → 财务审批 → 转订单 → 生成应收 → 收款开票 → 报销付款」的多角色 Playwright E2E 测试。',
+      },
+    ],
+    links: {
+      live: 'https://atlas-crm-kasyou.netlify.app',
+      github: 'https://github.com/Kasyou/atlas-crm',
+    },
+    isHandBuilt: false,
+    heroImage: '/screenshots/atlas-crm/02-dashboard.png',
+    screenshot: '/screenshots/atlas-crm/06-quote-detail.png',
+    logo: '/screenshots/atlas-crm/02-dashboard.png',
+    featured: true,
+    emoji: '💼',
+    colorHex: '#58a6ff',
+  },
+  {
     id: 'coboard',
     name: 'CoBoard',
     category: 'frontend',
@@ -171,7 +211,7 @@ export const projectsByCategory = (category: string) =>
 export const featuredProjects = projects.filter((p) => p.featured);
 
 export const categoryMeta: Record<string, { label: string; color: string; count: number }> = {
-  frontend: { label: '前端', color: '#58a6ff', count: 5 },
+  frontend: { label: '前端', color: '#58a6ff', count: 6 },
   backend: { label: '后端', color: '#7ee787', count: 2 },
   'cli-mcp': { label: 'CLI / MCP', color: '#a78bfa', count: 2 },
   mobile: { label: '移动端', color: '#ff6b35', count: 3 },

@@ -28,7 +28,7 @@ export default function RootLayout() {
       className="min-h-screen text-text-primary font-sans relative"
       style={{
         backgroundColor: 'var(--color-void, #06080c)',
-        backgroundImage: `radial-gradient(circle, rgba(180,200,230,0.12) 1px, transparent 1px),
+        backgroundImage: `radial-gradient(circle, rgba(180,200,230,0.13) 1px, transparent 1px),
           radial-gradient(ellipse 50% 60% at 25% 15%, rgba(88,166,255,0.10) 0%, transparent 55%),
           radial-gradient(ellipse 40% 50% at 70% 50%, rgba(167,139,250,0.08) 0%, transparent 55%),
           radial-gradient(ellipse 30% 35% at 55% 80%, rgba(126,231,135,0.05) 0%, transparent 55%)`,
@@ -57,7 +57,7 @@ export default function RootLayout() {
           </div>
         </div>
       </nav>
-      <main className="pt-16"><Outlet /></main>
+      <main className="pt-16"><Outlet context={{ openCard: () => setCardOpen(true) }} /></main>
       </div>
       <footer className="border-t border-white/[0.04]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 flex flex-col items-center gap-6">

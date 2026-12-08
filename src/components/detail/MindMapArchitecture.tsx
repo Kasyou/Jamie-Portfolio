@@ -1,78 +1,140 @@
 import type { Project } from '../../types/project';
-import { categoryMeta } from '../../data/projects';
 
-interface Props { project: Project; }
+interface Props {
+  project: Project;
+}
 
-interface Branch { name: string; items: string[]; color: string; }
+interface ArchLayer {
+  name: string;
+  items: string[];
+  color: string;
+}
 
-function deriveBranches(techStack: string[]): Branch[] {
-  const branches: Branch[] = [];
-  const keywords: Record<string, string[]> = {
-    'UI / Framework': ['React', 'Vue', 'Svelte', 'Next.js', 'WPF', 'XAML', 'Thymeleaf', 'Bootstrap', 'Ant Design', 'ECharts', 'Tailwind CSS', 'HTML5 Canvas', 'MVVM', 'ViewBinding'],
-    'State / Data': ['Zustand', 'Redux', 'Context', 'electron-store', 'SQLite', 'better-sqlite3', 'MySQL', 'Room', 'LiveData', 'MMKV'],
-    'Language / Runtime': ['TypeScript', 'JavaScript', 'Java', 'Python', 'Go', 'C#', 'C++', 'C', 'Node.js', 'RxJava', 'Kotlin'],
-    'Platform / Build': ['Electron', 'Capacitor', 'Expo', 'React Native', 'Android', '.NET', 'Vite', 'electron-builder', 'Keil MDK', 'Makefile', 'PlatformIO', 'Gradle'],
-    'Backend / Infra': ['Spring Boot', 'RabbitMQ', 'Redis', 'Docker', 'akshare', 'pandas', 'MCP SDK', 'Zod', 'REST API', 'OkHttp', 'Retrofit', 'Gson'],
-    'Interaction / Visual': ['Framer Motion', '@dnd-kit', 'Canvas', 'SSE', 'WebSocket', 'Commander', 'Chokidar', 'Mermaid.js', 'Lucide React', 'gsap'],
-    'Hardware / Embedded': ['ESP32-S3', 'STM32', 'FreeRTOS', 'CMSIS', 'ESP8266', 'PCB Design', 'DHT11', 'MQ-4', 'MPU6050', 'ST7789', 'Custom TCP Protocol', 'WiFi', 'DeepSeek API', 'Baidu Map', 'QWeather', '和风天气', '百度地图', 'Embedded Linux', 'Linux', 'Framebuffer', 'ARM', 'BMP', 'mplayer', 'FIFO', 'mmap', 'input subsystem'],
-  };
-  const branchColors = ['#58a6ff', '#7ee787', '#a78bfa', '#ff6b35', '#ffa657', '#c9d1d9', '#ffa657'];
+const layerRules: { name: string; color: string; words: string[] }[] = [
+  {
+    name: 'UI 与交互层',
+    color: '#58a6ff',
+    words: [
+      'React', 'Vue', 'Svelte', 'Next.js', 'WPF', 'XAML', 'Thymeleaf',
+      'Bootstrap', 'Ant Design', 'ECharts', 'Recharts', 'Tailwind',
+      'HTML5 Canvas', 'MVVM', 'ViewBinding', 'Radix', 'Framer Motion',
+      '@dnd-kit', 'Lucide', 'TanStack', 'Canvas',
+    ],
+  },
+  {
+    name: '状态、表单与数据层',
+    color: '#7ee787',
+    words: [
+      'Zustand', 'Redux', 'Context', 'electron-store', 'SQLite',
+      'better-sqlite3', 'MySQL', 'PostgreSQL', 'Prisma', 'Room',
+      'LiveData', 'MMKV', 'Zod', 'React Hook Form', 'sql.js',
+    ],
+  },
+  {
+    name: '服务端、认证与基础设施',
+    color: '#a78bfa',
+    words: [
+      'Spring Boot', 'Auth.js', 'NextAuth', 'RabbitMQ', 'Redis', 'Docker',
+      'akshare', 'pandas', 'MCP', 'REST', 'OkHttp', 'Retrofit', 'Gson',
+      'SSE', 'WebSocket', 'DeepSeek', 'Baidu', 'QWeather', '和风天气', '百度地图',
+    ],
+  },
+  {
+    name: '语言与运行时',
+    color: '#79c0ff',
+    words: ['TypeScript', 'JavaScript', 'Java', 'Python', 'Go', 'C#', 'C++', 'C', 'Node.js', 'RxJava', 'Kotlin'],
+  },
+  {
+    name: '平台、构建与测试工程',
+    color: '#ff6b35',
+    words: [
+      'Electron', 'Capacitor', 'Expo', 'React Native', 'Android', '.NET',
+      'Vite', 'electron-builder', 'Keil', 'Makefile', 'PlatformIO', 'Gradle',
+      'Vitest', 'Playwright', 'Commander', 'Chokidar', 'Mermaid',
+    ],
+  },
+  {
+    name: '硬件与嵌入式底层',
+    color: '#ffa657',
+    words: [
+      'ESP32', 'STM32', 'FreeRTOS', 'CMSIS', 'ESP8266', 'PCB', 'DHT11',
+      'MQ-4', 'MPU6050', 'ST7789', 'TCP', 'WiFi', 'Linux', 'Framebuffer',
+      'ARM', 'BMP', 'mplayer', 'FIFO', '巴法云',
+    ],
+  },
+];
 
-  Object.entries(keywords).forEach(([name, words], idx) => {
-    const matched = techStack.filter((t) => words.some((w) => t.toLowerCase().includes(w.toLowerCase())));
-    if (matched.length > 0) branches.push({ name, items: matched, color: branchColors[idx % branchColors.length] });
-  });
+function deriveLayers(techStack: string[]): ArchLayer[] {
+  const assigned = new Set<string>();
+  const layers: ArchLayer[] = [];
 
-  return branches.slice(0, 6);
+  for (const rule of layerRules) {
+    const matched = techStack.filter(
+      (t) =>
+        !assigned.has(t) &&
+        rule.words.some((w) => t.toLowerCase().includes(w.toLowerCase())),
+    );
+    if (matched.length > 0) {
+      matched.forEach((m) => assigned.add(m));
+      layers.push({ name: rule.name, items: matched, color: rule.color });
+    }
+  }
+
+  const remaining = techStack.filter((t) => !assigned.has(t));
+  if (remaining.length > 0) {
+    layers.push({ name: '其他技术组件', items: remaining, color: '#8b949e' });
+  }
+
+  return layers;
 }
 
 export default function MindMapArchitecture({ project }: Props) {
-  const branches = deriveBranches(project.techStack);
-  const catColor = categoryMeta[project.category]?.color ?? '#58a6ff';
-  const half = Math.ceil(branches.length / 2);
-  const leftBranches = branches.slice(0, half);
-  const rightBranches = branches.slice(half);
+  const layers = deriveLayers(project.techStack);
 
   return (
-    <section className="py-[50px] px-8 border-t border-white/[0.04]">
-      <div className="max-w-7xl mx-auto">
-        <p className="text-text-secondary text-[11px] tracking-[2px] uppercase mb-12">技术架构</p>
-        <div className="flex items-center justify-center">
-          <div className="flex flex-col gap-6 items-end mr-8">
-            {leftBranches.map((branch) => (
-              <div key={branch.name} className="flex items-center gap-3">
-                <div className="text-right">
-                  <p className="text-xs font-medium mb-1" style={{ color: branch.color }}>{branch.name}</p>
-                  <div className="flex gap-1 justify-end flex-wrap max-w-[240px]">
-                    {branch.items.map((item) => (
-                      <span key={item} className="text-[10px] px-2 py-0.5 rounded-full" style={{ backgroundColor: `${branch.color}08`, color: branch.color }}>{item}</span>
-                    ))}
-                  </div>
-                </div>
-                <div className="w-10 h-px opacity-20" style={{ backgroundColor: branch.color }} />
-                <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: branch.color }} />
+    <section className="border-b border-white/[0.04] px-6 py-14 sm:px-8 sm:py-16">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[3px] text-text-secondary">
+              02 // ARCHITECTURE MATRIX
+            </p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-[-0.5px] text-text-primary sm:text-3xl">
+              技术分层架构
+            </h2>
+          </div>
+          <span className="font-mono text-xs text-text-muted">
+            {project.techStack.length} 项核心技术栈 · 分层视图
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {layers.map((layer) => (
+            <div key={layer.name} className="card-base p-5">
+              <div className="mb-3 flex items-center gap-2.5">
+                <span
+                  className="h-2 w-2 rounded-full"
+                  style={{ backgroundColor: layer.color }}
+                />
+                <h3
+                  className="font-mono text-xs font-semibold uppercase tracking-wider"
+                  style={{ color: layer.color }}
+                >
+                  {layer.name}
+                </h3>
               </div>
-            ))}
-          </div>
-          <div className="w-28 h-28 rounded-full flex items-center justify-center flex-shrink-0 text-center border-2 mx-4" style={{ backgroundColor: `${catColor}08`, borderColor: `${catColor}30` }}>
-            <span className="text-sm font-semibold" style={{ color: catColor }}>{project.name}</span>
-          </div>
-          <div className="flex flex-col gap-6 items-start ml-8">
-            {rightBranches.map((branch) => (
-              <div key={branch.name} className="flex items-center gap-3">
-                <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: branch.color }} />
-                <div className="w-10 h-px opacity-20" style={{ backgroundColor: branch.color }} />
-                <div>
-                  <p className="text-xs font-medium mb-1" style={{ color: branch.color }}>{branch.name}</p>
-                  <div className="flex gap-1 flex-wrap max-w-[240px]">
-                    {branch.items.map((item) => (
-                      <span key={item} className="text-[10px] px-2 py-0.5 rounded-full" style={{ backgroundColor: `${branch.color}08`, color: branch.color }}>{item}</span>
-                    ))}
-                  </div>
-                </div>
+              <div className="flex flex-wrap gap-1.5">
+                {layer.items.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-md border border-white/[0.07] bg-elevated px-2.5 py-1 font-mono text-[11px] text-text-primary"
+                  >
+                    {item}
+                  </span>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
