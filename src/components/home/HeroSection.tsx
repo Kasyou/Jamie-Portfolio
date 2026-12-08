@@ -22,7 +22,7 @@ export default function HeroSection() {
       <div className="relative z-10 max-w-6xl mx-auto text-center">
         <ScrollReveal><p className="text-frontend text-[11px] tracking-[4px] uppercase mb-6 font-semibold">全栈开发者 &middot; AI 原生构建者</p></ScrollReveal>
         <ScrollReveal delay={0.1}><h1 className="text-[72px] sm:text-[88px] font-bold tracking-[-2px] leading-[0.95] mb-6 max-w-5xl mx-auto">把想法变成{' '}<span className="text-accent">落地产品</span></h1></ScrollReveal>
-        <ScrollReveal delay={0.2}><p className="text-text-secondary text-[18px] max-w-[540px] mx-auto mb-12 leading-relaxed">不只是前端。不只是后端。<br /><strong className="text-text-primary font-medium">React → Spring Boot → Go CLI → Android → 嵌入式软硬件</strong><br /><span className="text-[15px]">从像素到寄存器，横跨整个技术光谱。</span></p></ScrollReveal>
+        <ScrollReveal delay={0.2}><p className="text-text-secondary text-[18px] max-w-[600px] mx-auto mb-12 leading-relaxed">不只是前端。不只是后端。<br /><strong className="text-text-primary font-medium">Next.js 企业级 CRM · Electron · Spring Boot · Go CLI · Android · 嵌入式</strong><br /><span className="text-[15px]">从商业闭环到芯片寄存器，横跨整个技术光谱。</span></p></ScrollReveal>
         <ScrollReveal delay={0.3}><div className="flex justify-center gap-16 sm:gap-20 flex-wrap mb-12"><StatNumber value="17" label="已交付" color="#58a6ff" /><StatNumber value="5" label="领域" color="#e6edf3" /><StatNumber value="6" label="语言" color="#e6edf3" /><StatNumber value="12m" label="VibeCoding" color="#79c0ff" /></div></ScrollReveal>
 
         <ScrollReveal delay={0.38}>

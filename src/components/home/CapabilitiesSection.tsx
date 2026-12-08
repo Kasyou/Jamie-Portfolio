@@ -5,14 +5,14 @@ const capabilities = [
   {
     icon: (<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>),
     title: '全栈广度',
-    text: '每一层都游刃有余——从 CSS 动画到数据库索引到固件寄存器。横跨整个技术栈。',
-    tags: ['React', 'Spring Boot', 'Go', 'React Native', 'C++'],
+    text: '每一层都游刃有余——从 Next.js 企业级 CRM、数据库事务到固件寄存器。横跨整个技术栈。',
+    tags: ['Next.js / React', 'Prisma', 'Spring Boot', 'Go', 'C++'],
     color: '#58a6ff',
   },
   {
     icon: (<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>),
     title: 'AI 原生工作流',
-    text: '12 个月 Claude Code 协作，16 个项目交付。深知如何用 AI 加速而不牺牲质量。',
+    text: '12 个月 Claude Code 协作，17 个项目交付。深知如何用 AI 加速而不牺牲质量。',
     tags: ['Claude Code', 'Prompt Engineering', 'MCP 开发'],
     color: '#a78bfa',
   },
